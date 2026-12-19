@@ -1,0 +1,343 @@
+{
+  "name": "learning-ai-coding-assistant",
+  "displayName": "Learning AI Coding Assistant",
+  "description": "Turn software projects into structured, educational milestones and tasks with guided hints, code review, verification, and regression investigation.",
+  "version": "0.1.0",
+  "publisher": "lithium-dev",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onView:learningAssistant.projectView",
+    "onCommand:learningAssistant.initializeProject",
+    "onCommand:learningAssistant.createSamplePlan",
+    "onCommand:learningAssistant.configureProvider",
+    "onCommand:learningAssistant.openTaskDetail",
+    "onCommand:learningAssistant.reviewSelection"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "learningAssistant",
+          "title": "Learning Assistant",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "learningAssistant": [
+        {
+          "id": "learningAssistant.projectView",
+          "name": "Project & Tasks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "learningAssistant.initializeProject",
+        "title": "Learning Assistant: Initialize Project Plan",
+        "icon": "$(add)"
+      },
+      {
+        "command": "learningAssistant.createSamplePlan",
+        "title": "Learning Assistant: Create Sample Task Plan",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "learningAssistant.configureProvider",
+        "title": "Learning Assistant: Configure AI Provider",
+        "icon": "$(key)"
+      },
+      {
+        "command": "learningAssistant.testProviderConnection",
+        "title": "Learning Assistant: Test AI Provider Connection",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "learningAssistant.clearProviderCredentials",
+        "title": "Learning Assistant: Clear Stored AI Credentials",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "learningAssistant.approvePlan",
+        "title": "Learning Assistant: Approve Project Plan",
+        "icon": "$(check-all)"
+      },
+      {
+        "command": "learningAssistant.openTaskDetail",
+        "title": "Learning Assistant: Open Project & Task Panel",
+        "icon": "$(book)"
+      },
+      {
+        "command": "learningAssistant.startTask",
+        "title": "Learning Assistant: Start Task",
+        "icon": "$(play)"
+      },
+      {
+        "command": "learningAssistant.blockTask",
+        "title": "Learning Assistant: Mark Task Blocked",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "learningAssistant.reopenTask",
+        "title": "Learning Assistant: Reopen Task",
+        "icon": "$(history)"
+      },
+      {
+        "command": "learningAssistant.requestHelp",
+        "title": "Learning Assistant: Request Task Help",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "learningAssistant.reviewSelection",
+        "title": "Learning Assistant: Review Selection",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "learningAssistant.submitTaskForReview",
+        "title": "Learning Assistant: Submit Task for Review",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "learningAssistant.runVerification",
+        "title": "Learning Assistant: Run Verification",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "learningAssistant.acceptTask",
+        "title": "Learning Assistant: Accept Task",
+        "icon": "$(pass)"
+      },
+      {
+        "command": "learningAssistant.investigateRegression",
+        "title": "Learning Assistant: Investigate Regression",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "learningAssistant.refreshView",
+        "title": "Learning Assistant: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "learningAssistant.initializeProject",
+          "when": "view == learningAssistant.projectView",
+          "group": "navigation"
+        },
+        {
+          "command": "learningAssistant.configureProvider",
+          "when": "view == learningAssistant.projectView",
+          "group": "navigation"
+        },
+        {
+          "command": "learningAssistant.refreshView",
+          "when": "view == learningAssistant.projectView",
+          "group": "navigation"
+        },
+        {
+          "command": "learningAssistant.createSamplePlan",
+          "when": "view == learningAssistant.projectView"
+        },
+        {
+          "command": "learningAssistant.openTaskDetail",
+          "when": "view == learningAssistant.projectView"
+        },
+        {
+          "command": "learningAssistant.testProviderConnection",
+          "when": "view == learningAssistant.projectView"
+        },
+        {
+          "command": "learningAssistant.clearProviderCredentials",
+          "when": "view == learningAssistant.projectView"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "learningAssistant.approvePlan",
+          "when": "view == learningAssistant.projectView && viewItem == planDraft",
+          "group": "inline"
+        },
+        {
+          "command": "learningAssistant.startTask",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^task:(ready|pending|blocked|needs_revision)$/",
+          "group": "inline"
+        },
+        {
+          "command": "learningAssistant.requestHelp",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^task:/",
+          "group": "inline"
+        },
+        {
+          "command": "learningAssistant.submitTaskForReview",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^task:(in_progress|needs_revision)$/",
+          "group": "actions"
+        },
+        {
+          "command": "learningAssistant.runVerification",
+          "when": "view == learningAssistant.projectView && (viewItem =~ /^task:/ || viewItem == verificationSection || viewItem =~ /^profile:/)",
+          "group": "actions"
+        },
+        {
+          "command": "learningAssistant.acceptTask",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^task:(under_review|in_progress|needs_revision)$/",
+          "group": "actions"
+        },
+        {
+          "command": "learningAssistant.blockTask",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^task:(in_progress|ready|needs_revision)$/",
+          "group": "actions"
+        },
+        {
+          "command": "learningAssistant.reopenTask",
+          "when": "view == learningAssistant.projectView && viewItem == task:completed",
+          "group": "actions"
+        },
+        {
+          "command": "learningAssistant.investigateRegression",
+          "when": "view == learningAssistant.projectView && viewItem =~ /^regression:/",
+          "group": "inline"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "learningAssistant.reviewSelection",
+          "when": "editorHasSelection",
+          "group": "1_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Learning AI Coding Assistant",
+      "properties": {
+        "learningAssistant.ai.provider": {
+          "type": "string",
+          "scope": "application",
+          "enum": [
+            "openai",
+            "anthropic",
+            "gemini",
+            "openai-compatible"
+          ],
+          "default": "openai",
+          "description": "External AI provider adapter to use."
+        },
+        "learningAssistant.ai.authMethod": {
+          "type": "string",
+          "scope": "application",
+          "enum": [
+            "api-key"
+          ],
+          "default": "api-key",
+          "description": "Authentication method for the active AI provider (API key billed by provider)."
+        },
+        "learningAssistant.ai.model": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Explicit model identifier to use for AI requests (must be configured before making AI calls)."
+        },
+        "learningAssistant.ai.baseUrl": {
+          "type": "string",
+          "scope": "application",
+          "default": "",
+          "description": "Custom base URL for the 'openai-compatible' provider only. Ignored for native OpenAI, Anthropic, and Gemini endpoints."
+        },
+        "learningAssistant.ai.supportsJsonResponse": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Whether a custom openai-compatible endpoint supports response_format: { type: 'json_object' }."
+        },
+        "learningAssistant.ai.supportsStreaming": {
+          "type": "boolean",
+          "scope": "application",
+          "default": true,
+          "description": "Whether a custom openai-compatible endpoint supports SSE streaming."
+        },
+        "learningAssistant.acceptancePolicy": {
+          "type": "string",
+          "enum": [
+            "guided",
+            "auto-advance"
+          ],
+          "default": "guided",
+          "description": "Task acceptance policy: guided requires explicit user confirmation; auto-advance accepts automatically only when required verification passes and review is accepted."
+        },
+        "learningAssistant.storageLocation": {
+          "type": "string",
+          "enum": [
+            "workspace-storage",
+            "repository-local"
+          ],
+          "default": "workspace-storage",
+          "description": "Where project state and artifacts are stored."
+        },
+        "learningAssistant.context.maxFiles": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 200,
+          "description": "Maximum number of files included in bounded AI context."
+        },
+        "learningAssistant.context.maxFileBytes": {
+          "type": "number",
+          "default": 65536,
+          "minimum": 1024,
+          "description": "Maximum bytes per file included in bounded AI context."
+        },
+        "learningAssistant.context.maxTotalBytes": {
+          "type": "number",
+          "default": 262144,
+          "minimum": 4096,
+          "description": "Maximum total bytes across all files/diffs sent in a single AI request."
+        },
+        "learningAssistant.context.excludeGlobs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/out/**",
+            "**/build/**",
+            "**/.venv/**",
+            "**/__pycache__/**"
+          ],
+          "description": "Additional glob patterns excluded from repository inspection and context selection."
+        },
+        "learningAssistant.verification.defaultTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "maximum": 600000,
+          "description": "Default timeout in milliseconds for verification commands."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "typecheck": "tsc --noEmit -p ./",
+    "test": "npm run compile && node --test out/test/**/*.test.js",
+    "test:unit": "npm run compile && node --test out/test/unit/**/*.test.js",
+    "test:integration": "npm run compile && node --test out/test/integration/**/*.test.js",
+    "test:extension": "npm run compile && node --test out/test/extension/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.0"
+  }
+}
